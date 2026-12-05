@@ -1,0 +1,41 @@
+% tikz-kit common style
+% Use: \documentclass[tikz,border=6pt]{standalone} \usepackage{style}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style}[2026/12/05 tikz-kit common style]
+
+% ---------------- fonts ----------------
+% Latin text and math: LaTeX default (Latin Modern), same as a paper body.
+% Hangul: Malgun Gothic read directly from the Windows font folder.
+\RequirePackage{fontspec}
+\RequirePackage{xetexko}
+\setmainhangulfont{malgun.ttf}[Path=/mnt/c/Windows/Fonts/, BoldFont=malgunbd.ttf]
+
+\RequirePackage{tikz}
+\RequirePackage{siunitx}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds}
+
+% ---------------- colors ----------------
+\definecolor{cmd}{HTML}{666666}     % command flow
+\definecolor{dataAB}{HTML}{1F5FBF}  % input data (A, B)
+\definecolor{dataC}{HTML}{2E8B3A}   % output data (C)
+\definecolor{note}{HTML}{B85450}    % annotations
+
+% ---------------- styles ----------------
+\tikzset{
+  every picture/.append style={font=\small},
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, line width=0.6pt},
+  sw/.style={box, fill=white, draw=black!60},          % software step
+  sel/.style={box, fill=violet!12, draw=violet!60},    % highlighted software step
+  ctl/.style={box, fill=yellow!18, draw=yellow!60!black}, % controller
+  mem/.style={box, fill=blue!8, draw=blue!50},         % memory, DMA
+  arr/.style={box, fill=red!10, draw=red!50},          % compute array
+  acc/.style={box, fill=green!10, draw=green!50!black},% accumulator, output path
+  ext/.style={box, fill=black!6, draw=black!60},       % off-chip
+  band/.style={draw, dashed, line width=0.6pt},        % layer band
+  cmdarrow/.style={-{Stealth[length=7pt]}, dashed, line width=0.9pt, draw=cmd},
+  abarrow/.style={-{Stealth[length=8pt]}, line width=1.3pt, draw=dataAB},
+  carrow/.style={-{Stealth[length=8pt]}, line width=1.3pt, draw=dataC},
+  lbl/.style={fill=white, inner sep=1.5pt, font=\footnotesize},
+  notetext/.style={align=left, font=\footnotesize, text=note},
+}
+\endinput
